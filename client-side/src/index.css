@@ -4,6 +4,7 @@
 
 
 @theme {
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
     --color-primary: #174d35;
 }
 *{

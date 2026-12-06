@@ -12,6 +12,7 @@ import ReportPage from '../Features/Reports/Report'
 import StockPage from '../Features/Inventory/Inventory'
 import RecordNewSalesPage from '../Features/Sales/NewSales'
 import SalesPage from '../Features/Sales/SalesHistory'
+import CreditPage from '../Features/Credit/CreditPage'
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/reports" element={<ReportPage />} />
           <Route path="/inventory" element={<StockPage />} />
           <Route path="/sales/new" element={<RecordNewSalesPage />} />
+          <Route path="/credit" element={<CreditPage />} />
           <Route path="/sales" element={<SalesPage />} />
         </Route> 
       </Route>

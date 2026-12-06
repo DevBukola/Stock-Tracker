@@ -1,0 +1,30 @@
+export const dashboardData = {
+  userName: 'Titi',
+  todaySales: 48700,
+  salesCount: 18,
+  itemsTracked: 124,
+  lowStockCount: 8,
+  customersOwe: 32500,
+  customersOweCount: 6,
+  vsYesterday: 6200,
+  cashCollected: 30700,
+  bankTransfers: 15000,
+  newCredit: 3000,
+  lowStock: [
+    { name: 'Indomie Chicken', left: 4 },
+    { name: 'Golden Morn', left: 3 },
+  ],
+  expiringCount: 3,
+  expiringUntil: '4 January 2027',
+  creditToFollowUp: 9500,
+  overdueCustomers: [
+    { name: 'Bisi', amount: 5500, label: 'Bisi · overdue portion' },
+    { name: 'Emeka Nwosu', amount: 4000, label: 'Emeka Nwosu' },
+  ],
+  recentSales: [
+    { id: 'SB-1048', customer: 'Walk-in', total: 3700, payment: 'Cash · Paid', type: 'paid', time: '10:42 am' },
+    { id: 'SB-1047', customer: 'Chika Obi', total: 5200, payment: 'Transfer · Paid', type: 'paid', time: '10:28 am' },
+    { id: 'SB-1046', customer: 'Bisi Adeyemi', total: 4500, payment: 'Split · ₦3,000 owed', type: 'split', time: '10:15 am' },
+    { id: 'SB-1045', customer: 'Walk-in', total: 2800, payment: 'Cash · Paid', type: 'paid', time: '9:56 am' },
+  ],
+}
