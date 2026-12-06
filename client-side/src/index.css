@@ -1,5 +1,16 @@
+@import url("https://fonts.googleapis.com/css2?family=Monoton&family=Quicksand:wght@500;700&display=swap");
+
 @import "tailwindcss";
 
+
 @theme {
-  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-primary: #174d35;
+}
+*{
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: "Quicksand";
 }
