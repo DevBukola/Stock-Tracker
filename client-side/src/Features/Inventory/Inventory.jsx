@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import dayjs from 'dayjs'
 import { Plus, Search, Info } from 'lucide-react'
 import { formatCurrency } from '../../utilis/FetchCurrency'
-import { products } from './mockData'
+import { useStockStore } from './stockStore'
 import { stockStatus, LOW_STOCK_LEVEL } from './utilis'
 
 const PAGE_SIZE = 8
@@ -29,30 +29,32 @@ function StatusBadge({ product }) {
   )
 }
 
-const fmtDate = (d) => dayjs(d).format('DD MMM YYYY')
+const fmtDate = (d) => (d ? dayjs(d).format('DD MMM YYYY') : '—')
 
 export default function StockPage() {
+  const items = useStockStore((s) => s.items)
+
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [page, setPage] = useState(1)
 
   const counts = useMemo(
     () => ({
-      all: products.length,
-      low: products.filter((p) => stockStatus(p) === 'low').length,
-      out: products.filter((p) => stockStatus(p) === 'out').length,
+      all: items.length,
+      low: items.filter((p) => stockStatus(p) === 'low').length,
+      out: items.filter((p) => stockStatus(p) === 'out').length,
     }),
-    []
+    [items]
   )
 
   const filtered = useMemo(
     () =>
-      products.filter((p) => {
+      items.filter((p) => {
         const matchesSearch = p.name.toLowerCase().includes(query.toLowerCase())
         const matchesFilter = filter === 'all' || stockStatus(p) === filter
         return matchesSearch && matchesFilter
       }),
-    [query, filter]
+    [items, query, filter]
   )
 
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
@@ -83,9 +85,12 @@ export default function StockPage() {
             Know what&rsquo;s on your shelves, at a glance.
           </p>
         </div>
-        <button className="flex shrink-0 items-center gap-2 rounded-xl bg-[#1F7A4D] px-5 py-3 text-sm font-medium text-white hover:bg-[#1B6B44]">
+        <Link
+          to="/inventory/new"
+          className="flex shrink-0 items-center gap-2 rounded-xl bg-[#1F7A4D] px-5 py-3 text-sm font-medium text-white hover:bg-[#1B6B44]"
+        >
           <Plus size={18} /> Add item
-        </button>
+        </Link>
       </div>
 
       {/* Search */}
@@ -169,7 +174,9 @@ export default function StockPage() {
                 <span className="tabular-nums">{p.qty} {p.unit}</span>
                 <span className="tabular-nums">{formatCurrency(p.price)}</span>
               </div>
-              <div className="mt-1 text-xs text-gray-500">Expires {fmtDate(p.expiryDate)}</div>
+              {p.expiryDate && (
+                <div className="mt-1 text-xs text-gray-500">Expires {fmtDate(p.expiryDate)}</div>
+              )}
               <div className="mt-3"><StatusBadge product={p} /></div>
             </div>
           ))}
